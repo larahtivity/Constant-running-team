@@ -1173,8 +1173,8 @@ function transitionPanels(update) {
 (function () {
   var $ = function (i) { return document.getElementById(i); };
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  var SUPABASE_URL = "https://jydspnzgrdefnmokreeq.supabase.co";
-  var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Ouz1Xl5xCtuOFDoAjJUBtA_xeY-XzRy";
+var SUPABASE_URL = "https://ttjicypuzxvxkuzjdciw.supabase.co";
+var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9hntfWOnOQHzFiGSBYPFrA_Hq3_B_mf";
   var supabaseClient = window.supabase && typeof window.supabase.createClient === "function"
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
     : null;
