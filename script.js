@@ -1304,12 +1304,23 @@ function transitionPanels(update) {
     return Promise.all([
       supabaseClient.from("singlet_designs").select("*").order("created_at", { ascending: false }),
       supabaseClient.from("singlet_names").select("*"),
-      supabaseClient.from("singlet_metadata").select("*")
+      supabaseClient.from("singlet_metadata").select("*"),
+      supabaseClient.from("member_profiles").select("*").order("created_at", { ascending: true })
     ]).then(function (results) {
       if (requestId !== authLoadId || activeSession) return;
       var designs = cloudError(results[0], "Could not load singlet designs");
       var names = cloudError(results[1], "Could not load singlet names");
       var metadata = cloudError(results[2], "Could not load singlet settings");
+      var publicMembers = cloudError(results[3], "Could not load team profiles");
+      members = publicMembers.map(function (row) {
+        return {
+          id: row.owner, owner: row.owner, name: row.name, role: row.role_title,
+          location: row.location, goal: row.goal, bio: row.bio,
+          photo: publicImageUrl("member-photos", row.photo_path),
+          photoPath: row.photo_path,
+          createdAt: toMillis(row.created_at)
+        };
+      });
       singletDesigns = designs.map(function (row) {
         return {
           id: row.id, title: row.title, objectPath: row.object_path,
@@ -3748,11 +3759,14 @@ function transitionPanels(update) {
       supabaseClient.auth.signUp({
         email: email,
         password: pw,
-        options: { data: {
-          username: username,
-          display_name: display,
-          requested_role: requestedRole === "coach" ? "coach" : null
-        } }
+        options: {
+          emailRedirectTo: window.location.href.split(/[?#]/)[0],
+          data: {
+            username: username,
+            display_name: display,
+            requested_role: requestedRole === "coach" ? "coach" : null
+          }
+        }
       }).then(function (result) {
         if (result.error) return msg("aErr", "Could not create the account: " + result.error.message);
         ["aFirstName", "aLastName", "aUser", "aEmail", "aPass", "aPass2"].forEach(function (id) { $(id).value = ""; });
